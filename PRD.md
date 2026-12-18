@@ -3,7 +3,7 @@
 _A browser IDE for learning Python data analysis, git and AI-assisted coding on curated public data._
 _This document is the **what** and **why**. `TASKS.md` (next) is the plan derived from it._
 
-Status: **draft v0.1** (2026-12-18), written from an interview with Evan. Open questions are in §14.
+Status: **draft v0.2** (2026-12-18), written from an interview with Evan. Open questions are in §14.
 
 ---
 
@@ -54,19 +54,25 @@ A web IDE with four panes and a guided-module layer on top:
 | PySpark / Databricks | Later (paid containers only) | `learn/big_data` Spark tier, `learn/spark-databricks` |
 | TypeScript | Later | `learn/typescript` |
 
-### 4.3 Datasets (commercial use must be allowed)
+### 4.3 Datasets (national, public domain, plentiful)
 
-Helpr charges money, so every dataset must permit commercial use and redistribution. The datasets also have to be small enough for the browser tier, which gets samples. Full sizes are for paid containers.
+Helpr charges money, so every dataset must permit commercial use and redistribution. The rule is simple: **U.S. federal data**, which is public domain under [17 U.S.C. § 105](https://www.law.cornell.edu/uscode/text/17/105). Each dataset is national in scope, refreshed regularly, and large enough that the paid tier has real "big data" to chew on. The browser tier gets samples.
 
-| Dataset | License / terms | Used for |
-|---|---|---|
-| **NYC TLC trip records** (yellow taxi, monthly Parquet) | NYC Open Data terms; widely redistributed (AWS Open Data, Azure Open Datasets) | Polars/DuckDB tiers, time series, big-ish data |
-| **UCI Online Retail II** (~1M invoice lines) | CC BY 4.0 (attribution required) | Replaces Olist: orders, customers, products, returns, RFM-style analysis |
-| **BTS airline on-time performance** | U.S. federal data, public domain | Joins, grouping, delay analysis |
-| **NOAA daily weather (GHCN-Daily)** | U.S. federal data, public domain | Joins with taxi and flights |
-| Synthetic datasets (e.g. personal finance statements) | Ours | Teaching-specific shapes, messy-data exercises |
+| Dataset | Agency | Shape | Used for |
+|---|---|---|---|
+| **Airline On-Time Performance** | DOT / BTS | ~500K flights per month, every U.S. carrier and airport | Grouping, time series, delay analysis, joins to weather |
+| **Medicare Part D Prescribers by Provider and Drug** | CMS | ~25M rows per year, national | Big aggregations, top-N, per-capita rates. It's familiar ground for healthcare analysts. |
+| **Fatality Analysis Reporting System (FARS)** | DOT / NHTSA | Annual, multi-table relational (crash → vehicle → person) | Joins and keys. FARS is also published as **SAS datasets**, which makes a natural SAS → Python bridge. |
+| **GHCN-Daily weather, U.S. stations only** | NOAA | Daily, thousands of stations, decades | Joins with flights and crashes, dates, missing data |
+| **American Community Survey** summary tables | Census Bureau | State, county and ZIP-level demographics | Denominators and per-capita joins for every dataset above |
+| **USAspending awards** | Treasury | Every federal contract and grant | Messy real-world strings, money, large files |
+| **Baby names by state** | SSA | Small, tidy, 100+ years | The first-day warm-up dataset |
+| Synthetic datasets (e.g. a store's orders, personal finance statements) | Ours | Any shape we need | Teaching-specific shapes, messy-data exercises |
 
-- **Olist is out:** it is CC BY-NC-SA (non-commercial). Exercises from `learn/sql` that use the Olist schema get ported to Online Retail II, or to a synthetic store dataset in the same shape.
+Caveats to enforce when building `DATASET.md`:
+- **GHCN-Daily:** use U.S. stations only. Some non-U.S. station data in GHCN carries restrictions on commercial use.
+- **CMS:** avoid files that embed AMA CPT/HCPCS code descriptions, which are copyrighted. Part D drug-level files are fine.
+- **Olist and NYC taxi are out.** Olist is CC BY-NC-SA (non-commercial), and taxi is overused. Exercises from `learn` that use those schemas get ported to the datasets above, or to a synthetic store dataset in Olist's shape.
 - Every dataset ships with a `DATASET.md` that covers the source, license, attribution text, retrieval date and checksum.
 - No employer data, no real personal data. Everything in the repo is public-safe from the first commit.
 
