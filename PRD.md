@@ -182,7 +182,7 @@ Not in MVP: agent CLIs in containers, email sign-in, the Professional tools / Py
 | Risk | Mitigation |
 |---|---|
 | Six-week timeline | Strict MVP (§10); paid tier ships in test mode. |
-| Pyodide limits (package availability, memory, speed with large data) | Samples only on free; verify Polars/DuckDB availability in Pyodide in week 1; full data on paid. |
+| Pyodide limits (package availability, memory, speed with large data) | Verified in S1: pandas, DuckDB and in-memory Polars work; Polars file I/O doesn't yet (go through DuckDB). Parquet samples ≤ ~2M rows on free; full data on paid. |
 | Runaway AI or container cost | Per-user caps, idle auto-stop, global kill switch, $100 provider budget alerts. |
 | Leaking someone's API key | Keys stay in the browser; the relay never stores or logs them. |
 | Abuse of free compute | Free compute is the user's own browser; GitHub sign-in is required. |
