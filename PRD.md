@@ -191,7 +191,7 @@ Not in MVP: agent CLIs in containers, email sign-in, the Professional tools / Py
 ## 14. Open questions
 
 1. **Free AI allowance:** should free users get a small Helpr-provided Haiku allowance (≈ $0.10/user/month) or stay bring-your-own-key only? _Default: bring-your-own-key only at launch._
-2. **License** for the code and the content (e.g. MIT for code, CC BY 4.0 for lessons).
+2. ~~**License**~~ Decided 2026-12-18: MIT for code, CC BY 4.0 for `content/`.
 3. **Beta size:** Evan is asking around to see who's interested.
 4. **Container host:** to be decided after the week-1 spike.
 5. **Domain name and branding.**
