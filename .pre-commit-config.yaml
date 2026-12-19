@@ -1,0 +1,35 @@
+# Run with prek: `prek install` once, then hooks run on every commit.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-toml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+  - repo: local
+    hooks:
+      - id: api-ruff
+        name: api ruff (lint + format check)
+        language: system
+        entry: bash -c 'cd api && uv run ruff check . && uv run ruff format --check .'
+        files: ^api/
+        pass_filenames: false
+      - id: api-ty
+        name: api ty
+        language: system
+        entry: bash -c 'cd api && uv run ty check'
+        files: ^api/
+        pass_filenames: false
+      - id: web-lint
+        name: web oxlint + tsc
+        language: system
+        entry: bash -c 'cd web && npx oxlint && npx tsc -b'
+        files: ^web/
+        pass_filenames: false

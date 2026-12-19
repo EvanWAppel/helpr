@@ -182,7 +182,7 @@ Not in MVP: agent CLIs in containers, email sign-in, the Professional tools / Py
 | Risk | Mitigation |
 |---|---|
 | Six-week timeline | Strict MVP (§10); paid tier ships in test mode. |
-| Pyodide limits (package availability, memory, speed with large data) | Samples only on free; verify Polars/DuckDB availability in Pyodide in week 1; full data on paid. |
+| Pyodide limits (package availability, memory, speed with large data) | Verified in S1: pandas, DuckDB and in-memory Polars work; Polars file I/O doesn't yet (go through DuckDB). Parquet samples ≤ ~2M rows on free; full data on paid. |
 | Runaway AI or container cost | Per-user caps, idle auto-stop, global kill switch, $100 provider budget alerts. |
 | Leaking someone's API key | Keys stay in the browser; the relay never stores or logs them. |
 | Abuse of free compute | Free compute is the user's own browser; GitHub sign-in is required. |
@@ -191,7 +191,7 @@ Not in MVP: agent CLIs in containers, email sign-in, the Professional tools / Py
 ## 14. Open questions
 
 1. **Free AI allowance:** should free users get a small Helpr-provided Haiku allowance (≈ $0.10/user/month) or stay bring-your-own-key only? _Default: bring-your-own-key only at launch._
-2. **License** for the code and the content (e.g. MIT for code, CC BY 4.0 for lessons).
+2. ~~**License**~~ Decided 2026-12-18: MIT for code, CC BY 4.0 for `content/`.
 3. **Beta size:** Evan is asking around to see who's interested.
 4. **Container host:** to be decided after the week-1 spike.
 5. **Domain name and branding.**

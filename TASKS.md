@@ -14,20 +14,20 @@ Rules:
 ## Week 1 (Dec 21–27): foundation + spikes
 
 ### F — Repo foundation
-- [ ] **F1** Monorepo layout: `web/` (TypeScript), `api/` (Python), `content/` (modules), `datasets/` (manifests + `DATASET.md`s), `docs/`.
-- [ ] **F2** `api/`: uv project, pytest, ruff, ty; one passing smoke test.
-- [ ] **F3** `web/`: Vite + React + TypeScript, vitest, eslint/tsc; one passing smoke test.
-- [ ] **F4** prek hooks: ruff, ty, gitleaks, eslint. Gitleaks must run before any further commits.
-- [ ] **F5** GitHub Actions CI: lint, typecheck and tests for both apps on every PR.
-- [ ] **F6** `AGENTS.md` (prime directive, conventions, how to run everything) and `CLAUDE.md` → `@AGENTS.md`.
-- [ ] **F7** LICENSE files once **Q2** is decided.
+- [x] **F1** Monorepo layout: `web/` (TypeScript), `api/` (Python), `content/` (modules), `datasets/` (manifests + `DATASET.md`s), `docs/`.
+- [x] **F2** `api/`: uv project, pytest, ruff, ty; one passing smoke test.
+- [x] **F3** `web/`: Vite + React + TypeScript, vitest, oxlint/tsc; one passing smoke test.
+- [x] **F4** prek hooks: ruff, ty, gitleaks, oxlint/tsc. Gitleaks must run before any further commits.
+- [x] **F5** GitHub Actions CI: lint, typecheck and tests for both apps on every PR.
+- [x] **F6** `AGENTS.md` (prime directive, conventions, how to run everything) and `CLAUDE.md` → `@AGENTS.md`.
+- [x] **F7** LICENSE files: MIT for code, CC BY 4.0 for `content/` (**Q2**).
 
 ### S — Spikes (each ends in a verdict doc)
-- [ ] **S1** Pyodide: are pandas, Polars and DuckDB available? Measure load time, plus memory and speed on 10 / 50 / 100 MB samples. Verdict: which libraries the free tier teaches, and the sample-size ceiling.
-- [ ] **S2** Browser git: isomorphic-git on the browser file system (OPFS or IndexedDB). Clone, commit and push to a test repo with a GitHub OAuth token through a CORS proxy. Verdict: proxy choice and token scopes.
-- [ ] **S3** Containers: Fly.io Machines vs Fly Sprites vs E2B. Measure cold start, idle auto-stop, volume persistence, a WebSocket terminal, and real cost for 30 hours/month. Verdict: host for the paid tier (**Q4**).
-- [ ] **S4** Bring-your-own-key from the browser: can each provider (Anthropic, OpenAI, Google) be called directly from a browser, given their CORS rules? Verdict: where the stateless relay is needed.
-- [ ] **S5** Hosting for `web/` + `api/` + Postgres within about $10–15/month fixed. Verdict: provider choice, plus budget alerts at $50 and $100.
+- [x] **S1** Pyodide: are pandas, Polars and DuckDB available? Measure load time, plus memory and speed on 10 / 50 / 100 MB samples. Verdict: which libraries the free tier teaches, and the sample-size ceiling.
+- [x] **S2** Browser git (research verdict; hands-on push test moves to G2): isomorphic-git on the browser file system (OPFS or IndexedDB). Clone, commit and push to a test repo with a GitHub OAuth token through a CORS proxy. Verdict: proxy choice and token scopes.
+- [ ] **S3** Containers: Fly.io Machines vs Fly Sprites vs E2B. Measure cold start, idle auto-stop, volume persistence, a WebSocket terminal, and real cost for 30 hours/month. Verdict: host for the paid tier (**Q4**). _Provisional verdict written (Fly Machines); hands-on test needs a Fly account._
+- [x] **S4** Bring-your-own-key from the browser: can each provider (Anthropic, OpenAI, Google) be called directly from a browser, given their CORS rules? Verdict: where the stateless relay is needed.
+- [x] **S5** Hosting for `web/` + `api/` + Postgres within about $10–15/month fixed. Verdict: provider choice, plus budget alerts at $50 and $100.
 
 ## Week 2 (Dec 28–Jan 3): vertical slice
 
@@ -112,7 +112,7 @@ Rules:
 
 ## Open questions (PRD §14)
 - [ ] **Q1** Free tier: a small Helpr-provided Haiku allowance, or bring-your-own-key only? (Default: bring-your-own-key only.)
-- [ ] **Q2** License for code and lessons. (Suggest MIT for code, CC BY 4.0 for content.)
+- [x] **Q2** License for code and lessons. (Suggest MIT for code, CC BY 4.0 for content.)
 - [ ] **Q3** Beta group size and who's in it.
 - [ ] **Q4** Container host. Resolved by **S3**.
 - [ ] **Q5** Domain name and branding.
