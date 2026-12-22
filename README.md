@@ -2,7 +2,7 @@
 
 A browser IDE for learning Python data analysis, git and AI-assisted coding on curated public datasets.
 
-> **Status: week 1 of the build.** The spec is [PRD.md](PRD.md), the plan is [TASKS.md](TASKS.md), and how to work in the repo is [AGENTS.md](AGENTS.md).
+> **Status: week 2 of the build (vertical slice).** The spec is [PRD.md](PRD.md), the plan is [TASKS.md](TASKS.md), and how to work in the repo is [AGENTS.md](AGENTS.md).
 
 ## License
 
